@@ -1,0 +1,737 @@
+:root {
+    --bg: #09090b;
+    --surface: #121216;
+    --ink: #f4f4f5;
+    --text: #d4d4d8;
+    --muted: #8e8e98;
+    --line: rgba(255, 255, 255, 0.14);
+    --line-strong: rgba(255, 255, 255, 0.35);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+body {
+    line-height: 1.7;
+    background: var(--bg);
+}
+
+/* HEADER */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.95rem 6%;
+    background: rgba(9, 9, 11, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+}
+
+.logo {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+nav {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.86rem;
+}
+
+nav a:hover {
+    color: var(--ink);
+}
+
+/* HERO : PHOTO EN ARRIÈRE-PLAN BIEN VISIBLE */
+.hero {
+    position: relative;
+    min-height: 82vh;
+    display: flex;
+    align-items: flex-end;
+    padding: 4.5rem 6% 3.5rem;
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+    background: var(--bg);
+}
+
+.hero-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    z-index: 0;
+    opacity: 1;
+}
+
+.hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(9, 9, 11, 0.86) 0%,
+        rgba(9, 9, 11, 0.34) 50%,
+        rgba(9, 9, 11, 0.12) 100%
+    );
+    z-index: 1;
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    color: var(--ink);
+    margin-bottom: 0.45rem;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.65);
+}
+
+.hero-subtitle {
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #e4e4e7;
+    margin-bottom: 0.9rem;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
+}
+
+.hero-bio {
+    font-size: 0.98rem;
+    color: #f4f4f5;
+    max-width: 52ch;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
+}
+
+/* SECTIONS UNIFORMES */
+section {
+    padding: 4.5rem 6%;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+}
+
+.section-head {
+    padding-bottom: 0.85rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--line-strong);
+}
+
+h2 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+/* CIRQUE : GALERIE DÉFILANTE COMPACTE */
+.cirque-strip {
+    display: flex;
+    gap: 0.85rem;
+    overflow-x: auto;
+    padding-bottom: 0.75rem;
+    scroll-snap-type: x proximity;
+}
+
+.photo-frame {
+    flex: 0 0 190px;
+    scroll-snap-align: start;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    overflow: hidden;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 235px;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+}
+
+/* VIDÉOS DE TRAVAIL */
+.video-panel {
+    margin-top: 1.75rem;
+    padding: 1.25rem 1.4rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+}
+
+.video-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.video-top h3 {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.video-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line);
+}
+
+.video-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+}
+
+.video-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.video-copy p {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.video-panel.is-collapsed .video-list {
+    display: none;
+}
+
+/* DISCOGRAPHIE */
+.filmstrip {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding-bottom: 0.75rem;
+}
+
+.release {
+    flex: 0 0 220px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 0.75rem;
+}
+
+.release img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 0.75rem;
+    background: #09090b;
+}
+
+.release h3 {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.release p {
+    font-size: 0.84rem;
+    color: var(--muted);
+    margin: 0.2rem 0 0.65rem;
+}
+
+/* SPECTACLES & CRÉATIONS */
+.shows-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.show-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+}
+
+.show-meta {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+}
+
+.show-card h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0.35rem 0 0.5rem;
+}
+
+.show-card p {
+    color: var(--text);
+    font-size: 0.92rem;
+}
+
+.show-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* BOUTONS & LIENS */
+.btn-light,
+.btn-ghost,
+.btn-doc {
+    display: inline-block;
+    text-decoration: none;
+    font-size: 0.85rem;
+    padding: 0.52rem 0.95rem;
+    border: 1px solid var(--line);
+    cursor: pointer;
+}
+
+.btn-light {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+    font-weight: 500;
+}
+
+.btn-ghost,
+.btn-doc {
+    background: transparent;
+    color: var(--ink);
+}
+
+.btn-ghost:hover,
+.btn-doc:hover {
+    border-color: var(--ink);
+}
+
+.text-link {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.88rem;
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 1px;
+}
+
+.text-link:hover {
+    border-bottom-color: var(--ink);
+}
+
+/* BIO & CONTACT */
+.two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2.5rem;
+}
+
+.bio-text {
+    color: var(--text);
+    font-size: 0.96rem;
+}
+
+.contact-box p {
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.contact-list {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 0.85rem;
+}
+
+footer {
+    padding: 2rem 6%;
+    font-size: 0.82rem;
+    color: var(--muted);
+}
+
+/* MODALE */
+dialog {
+    margin: auto;
+    max-width: 520px;
+    width: calc(100% - 2rem);
+    padding: 1.5rem;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.78);
+}
+
+dialog h3 {
+    margin-bottom: 0.75rem;
+    font-size: 1.08rem;
+}
+
+dialog p {
+    color: var(--text);
+    margin-bottom: 1.25rem;
+    white-space: pre-line;
+}
+
+@media (max-width: 600px) {
+    nav {
+        gap: 1rem;
+    }
+}
+/* CONTACT : ICÔNES + BONBONS CLIQUABLES */
+.contact-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.92rem;
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 2px;
+}
+
+.contact-item:hover {
+    border-bottom-color: var(--ink);
+}
+
+.contact-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.social-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 1.5rem;
+}
+
+.candy-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.candy-pill:hover {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+}
+
+/* GALERIE MODALE SPECTACLES */
+#gallery-dialog {
+    max-width: 680px;
+}
+
+.gallery-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.gallery-main {
+    width: 100%;
+    max-height: 60vh;
+    object-fit: cover;
+    display: block;
+    border: 1px solid var(--line);
+    margin-bottom: 0.75rem;
+}
+
+.gallery-thumbs {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+}
+
+.gallery-thumb {
+    flex: 0 0 76px;
+    height: 76px;
+    padding: 0;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    cursor: pointer;
+    opacity: 0.65;
+}
+
+.gallery-thumb.is-active,
+.gallery-thumb:hover {
+    opacity: 1;
+    border-color: var(--ink);
+}
+
+.gallery-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+/* Deux blocs côte à côte (texte + photo/visuel), sans casser le reste */
+.ligne-split {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 1.5rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.ligne-split-photo {
+    width: 100%;
+    max-height: 320px;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    display: block;
+}
+
+/* Musique : texte séparé en 2 blocs au-dessus de la discographie */
+.musique-intro-deux {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .ligne-split,
+    .musique-intro-deux {
+        grid-template-columns: 1fr;
+    }
+}
+/* 1. Photos côte à côte (Bio, Cirque, Musique) : même format */
+.ligne-split-photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;       /* même format pour toutes */
+    height: auto;
+    max-height: none;          /* annule l'ancien max-height qui créait des écarts */
+    object-fit: cover;
+    object-position: center 20%; /* garde le haut / le visage */
+    border: 1px solid var(--line);
+    display: block;
+}
+
+/* 2. Galerie Cirque : cadres identiques */
+.photo-frame img {
+    width: 100%;
+    aspect-ratio: 3 / 4;       /* format portrait uniforme */
+    height: auto;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+/* 3. Discographie : pochettes carrées identiques */
+.release img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    object-fit: cover;
+    display: block;
+}
+/* ACCENTS BLEU CLAIR + TEXTES BLANCS (CIRQUE, MUSIQUE, SPECTACLES, CONTACT) */
+:root {
+    --sky: #7dd3fc;
+    --sky-hover: #bae6fd;
+    --sky-border: rgba(125, 211, 252, 0.55);
+}
+
+/* 1. Descriptions vidéos de travail en blanc */
+.video-copy p {
+    color: var(--ink);
+}
+
+/* 2. Discographie : titre normal, texte descriptif en italique */
+.release h3 {
+    color: var(--ink);
+    font-style: normal;
+}
+
+.release p {
+    color: var(--ink);
+    font-style: italic;
+    opacity: 0.9;
+}
+
+/* 3. Spectacles & créations : retrait du gris */
+.show-meta {
+    color: var(--sky);
+}
+
+.show-card h3,
+.show-card p,
+.show-row h3,
+.show-row p {
+    color: var(--ink);
+}
+
+/* 4. Tous les boutons en beau bleu clair */
+.btn-light,
+.btn-ghost,
+.btn-doc {
+    background: var(--sky);
+    color: #09090b;
+    border-color: var(--sky);
+    font-weight: 500;
+}
+
+.btn-light:hover,
+.btn-ghost:hover,
+.btn-doc:hover {
+    background: var(--sky-hover);
+    border-color: var(--sky-hover);
+    color: #09090b;
+}
+
+/* 5. Liens & infos contact cliquables en bleu clair */
+.text-link,
+.contact-item {
+    color: var(--sky);
+    border-bottom-color: var(--sky-border);
+}
+
+.text-link:hover,
+.contact-item:hover {
+    color: var(--sky-hover);
+    border-bottom-color: var(--sky-hover);
+}
+
+/* Pastilles réseaux : bleu soutenu + texte blanc (contraste propre) */
+.candy-pill {
+    background: #0369a1;
+    border: 1px solid #0ea5e9;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.candy-pill:hover {
+    background: #0284c7;
+    border-color: #7dd3fc;
+    color: #ffffff;
+}
+/* Musique : miroir exact (photo à gauche, texte large à droite) */
+#musique .ligne-split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+    gap: 1.5rem;
+    align-items: center;
+}
+/* Mobile : texte au-dessus, photo en dessous */
+@media (max-width: 768px) {
+    #bio .ligne-split,
+    #musique .ligne-split {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "texte"
+            "photo";
+        gap: 1rem;
+        align-items: start;
+    }
+
+    #bio .ligne-split p,
+    #musique .ligne-split p {
+        grid-area: texte;
+        order: 0;
+    }
+
+    #bio .ligne-split .ligne-split-photo,
+    #musique .ligne-split .ligne-split-photo {
+        grid-area: photo;
+        width: 100%;
+        max-height: 240px;
+        order: 1;
+    }
+}
+/* Menu de navigation en blanc */
+header a,
+nav a,
+.nav-links a,
+.site-nav a {
+    color: #ffffff;
+}
+
+header a:hover,
+header a:focus,
+header a.active,
+header a[aria-current="page"],
+nav a:hover,
+nav a:focus,
+nav a.active,
+nav a[aria-current="page"] {
+    color: #ffffff;
+    opacity: 1;
+}
+
+/* Musique : colonnes équilibrées + recadrage propre */
+#musique .ligne-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: center;
+}
+
+#musique .ligne-split img,
+#musique .ligne-split-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    max-height: 300px;
+    object-fit: cover;
+    object-position: center;
+}
+
+@media (max-width: 768px) {
+    #musique .ligne-split {
+        grid-template-columns: 1fr;
+    }
+
+    #musique .ligne-split img,
+    #musique .ligne-split-photo {
+        aspect-ratio: 16 / 10;
+        max-height: 230px;
+    }
+}
