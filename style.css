@@ -1,3 +1,7 @@
+/* ==========================================================================
+   1. VARIABLES & RESET
+   - Modifie --sky et --sky-hover pour changer le bleu clair de tout le site.
+   ========================================================================== */
 :root {
     --bg: #09090b;
     --surface: #121216;
@@ -6,6 +10,12 @@
     --muted: #8e8e98;
     --line: rgba(255, 255, 255, 0.14);
     --line-strong: rgba(255, 255, 255, 0.35);
+
+    /* Palette bleu clair unique */
+    --sky: #7dd3fc;
+    --sky-hover: #bae6fd;
+    --sky-soft: rgba(125, 211, 252, 0.12);
+    --sky-border: rgba(125, 211, 252, 0.45);
 }
 
 * {
@@ -26,7 +36,10 @@ body {
     background: var(--bg);
 }
 
-/* HEADER */
+/* ==========================================================================
+   2. HEADER & NAVIGATION
+   - Couleur des liens du menu et du logo.
+   ========================================================================== */
 header {
     position: sticky;
     top: 0;
@@ -55,17 +68,24 @@ nav {
     flex-wrap: wrap;
 }
 
+header a,
 nav a {
-    color: var(--muted);
+    color: #ffffff;
     text-decoration: none;
     font-size: 0.86rem;
 }
 
-nav a:hover {
-    color: var(--ink);
+header a:hover,
+nav a:hover,
+nav a.active,
+nav a[aria-current="page"] {
+    color: var(--sky);
 }
 
-/* HERO : PHOTO EN ARRIÈRE-PLAN BIEN VISIBLE */
+/* ==========================================================================
+   3. HERO (BANNIÈRE D'ACCUEIL)
+   - .hero-subtitle est bien en blanc.
+   ========================================================================== */
 .hero {
     position: relative;
     min-height: 82vh;
@@ -85,7 +105,6 @@ nav a:hover {
     object-fit: cover;
     object-position: center 45%;
     z-index: 0;
-    opacity: 1;
 }
 
 .hero-scrim {
@@ -127,12 +146,15 @@ nav a:hover {
 
 .hero-bio {
     font-size: 0.98rem;
-    color: #f4f4f5;
+    color: var(--ink);
     max-width: 52ch;
     text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
 }
 
-/* SECTIONS UNIFORMES */
+/* ==========================================================================
+   4. SECTIONS & TITRES COMMUNS
+   - Même rythme et même ligne sous les <h2> de tout le site.
+   ========================================================================== */
 section {
     padding: 4.5rem 6%;
     border-bottom: 1px solid var(--line);
@@ -153,7 +175,85 @@ h2 {
     color: var(--ink);
 }
 
-/* CIRQUE : GALERIE DÉFILANTE COMPACTE */
+/* ==========================================================================
+   5. ACTUALITÉS (TITRE EN GRAS BLANC, DESCRIPTION & LIEN EN DESSOUS)
+   ========================================================================== */
+.actu-ligne {
+    max-width: 760px;
+    margin-top: 1.5rem;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.actu-piste {
+    display: block;
+    padding: 0;
+    border: none;
+}
+
+.actu-piste h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.35rem;
+}
+
+.actu-piste p {
+    font-size: 0.94rem;
+    color: var(--text);
+    margin-bottom: 0.35rem;
+    line-height: 1.6;
+}
+
+.actu-piste .text-link {
+    display: inline-block;
+    margin-top: 0.3rem;
+}
+/* ==========================================================================
+   6. GRILLES CÔTE À CÔTE (BIO, CIRQUE, MUSIQUE)
+   ========================================================================== */
+.ligne-split {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 1.5rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.ligne-split-photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    height: auto;
+    object-fit: cover;
+    object-position: center 20%;
+    border: 1px solid var(--line);
+    display: block;
+}
+
+#musique .ligne-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+}
+
+#musique .ligne-split img,
+#musique .ligne-split-photo {
+    aspect-ratio: 16 / 10;
+    max-height: 300px;
+    object-position: center;
+}
+
+.musique-intro-deux {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+/* ==========================================================================
+   7. CIRQUE (GALERIE & VIDÉOS DE TRAVAIL)
+   ========================================================================== */
 .cirque-strip {
     display: flex;
     gap: 0.85rem;
@@ -172,13 +272,13 @@ h2 {
 
 .photo-frame img {
     width: 100%;
-    height: 235px;
+    aspect-ratio: 3 / 4;
+    height: auto;
     object-fit: cover;
-    object-position: top center;
+    object-position: center top;
     display: block;
 }
 
-/* VIDÉOS DE TRAVAIL */
 .video-panel {
     margin-top: 1.75rem;
     padding: 1.25rem 1.4rem;
@@ -224,14 +324,16 @@ h2 {
 
 .video-copy p {
     font-size: 0.9rem;
-    color: var(--muted);
+    color: var(--ink);
 }
 
 .video-panel.is-collapsed .video-list {
     display: none;
 }
 
-/* DISCOGRAPHIE */
+/* ==========================================================================
+   8. MUSIQUE (DISCOGRAPHIE)
+   ========================================================================== */
 .filmstrip {
     display: flex;
     gap: 1rem;
@@ -249,25 +351,31 @@ h2 {
 .release img {
     width: 100%;
     aspect-ratio: 1 / 1;
+    height: auto;
     object-fit: cover;
     display: block;
     margin-bottom: 0.75rem;
-    background: #09090b;
+    background: var(--bg);
 }
 
 .release h3 {
     font-size: 0.96rem;
     font-weight: 600;
     color: var(--ink);
+    font-style: normal;
 }
 
 .release p {
     font-size: 0.84rem;
-    color: var(--muted);
+    color: var(--ink);
+    font-style: italic;
+    opacity: 0.9;
     margin: 0.2rem 0 0.65rem;
 }
 
-/* SPECTACLES & CRÉATIONS */
+/* ==========================================================================
+   9. SPECTACLES & CRÉATIONS
+   ========================================================================== */
 .shows-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -288,7 +396,7 @@ h2 {
     font-size: 0.74rem;
     text-transform: uppercase;
     letter-spacing: 0.14em;
-    color: var(--muted);
+    color: var(--sky);
 }
 
 .show-card h3 {
@@ -299,7 +407,7 @@ h2 {
 }
 
 .show-card p {
-    color: var(--text);
+    color: var(--ink);
     font-size: 0.92rem;
 }
 
@@ -309,49 +417,55 @@ h2 {
     gap: 0.5rem;
 }
 
-/* BOUTONS & LIENS */
+/* ==========================================================================
+   10. BOUTONS & LIENS UNIFIÉS
+   ========================================================================== */
 .btn-light,
 .btn-ghost,
-.btn-doc {
+.btn-doc,
+.btn-actu-blue {
     display: inline-block;
     text-decoration: none;
     font-size: 0.85rem;
-    padding: 0.52rem 0.95rem;
-    border: 1px solid var(--line);
-    cursor: pointer;
-}
-
-.btn-light {
-    background: var(--ink);
-    color: var(--bg);
-    border-color: var(--ink);
     font-weight: 500;
+    padding: 0.55rem 1.05rem;
+    border-radius: 6px;
+    background: var(--sky);
+    color: #09090b;
+    border: 1px solid var(--sky);
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 0.15s;
 }
 
-.btn-ghost,
-.btn-doc {
-    background: transparent;
-    color: var(--ink);
-}
-
+.btn-light:hover,
 .btn-ghost:hover,
-.btn-doc:hover {
-    border-color: var(--ink);
+.btn-doc:hover,
+.btn-actu-blue:hover {
+    background: var(--sky-hover);
+    border-color: var(--sky-hover);
+    color: #09090b;
+    transform: translateY(-1px);
 }
 
-.text-link {
-    color: var(--ink);
+.text-link,
+.contact-item {
+    color: var(--sky);
     text-decoration: none;
-    font-size: 0.88rem;
-    border-bottom: 1px solid var(--line-strong);
-    padding-bottom: 1px;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--sky-border);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
 }
 
-.text-link:hover {
-    border-bottom-color: var(--ink);
+.text-link:hover,
+.contact-item:hover {
+    color: var(--sky-hover);
+    border-bottom-color: var(--sky-hover);
 }
 
-/* BIO & CONTACT */
+/* ==========================================================================
+   11. BIO, CONTACT & FOOTER
+   ========================================================================== */
 .two-col {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -376,13 +490,54 @@ h2 {
     margin-top: 0.85rem;
 }
 
+.contact-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.contact-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.social-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 1.5rem;
+}
+
+.candy-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    background: var(--sky-soft);
+    border: 1px solid var(--sky-border);
+    color: var(--sky);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.candy-pill:hover {
+    background: var(--sky);
+    color: #09090b;
+    border-color: var(--sky);
+}
+
 footer {
     padding: 2rem 6%;
     font-size: 0.82rem;
     color: var(--muted);
 }
 
-/* MODALE */
+/* ==========================================================================
+   12. MODALES & GALERIE
+   ========================================================================== */
 dialog {
     margin: auto;
     max-width: 520px;
@@ -408,60 +563,6 @@ dialog p {
     white-space: pre-line;
 }
 
-@media (max-width: 600px) {
-    nav {
-        gap: 1rem;
-    }
-}
-/* CONTACT : ICÔNES + BONBONS CLIQUABLES */
-.contact-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    color: var(--ink);
-    text-decoration: none;
-    font-size: 0.92rem;
-    border-bottom: 1px solid var(--line-strong);
-    padding-bottom: 2px;
-}
-
-.contact-item:hover {
-    border-bottom-color: var(--ink);
-}
-
-.contact-icon {
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-}
-
-.social-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.55rem;
-    margin-top: 1.5rem;
-}
-
-.candy-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.45rem 0.95rem;
-    border-radius: 999px;
-    background: var(--surface);
-    border: 1px solid var(--line-strong);
-    color: var(--ink);
-    text-decoration: none;
-    font-size: 0.85rem;
-    transition: background 0.2s, color 0.2s, border-color 0.2s;
-}
-
-.candy-pill:hover {
-    background: var(--ink);
-    color: var(--bg);
-    border-color: var(--ink);
-}
-
-/* GALERIE MODALE SPECTACLES */
 #gallery-dialog {
     max-width: 680px;
 }
@@ -503,7 +604,7 @@ dialog p {
 .gallery-thumb.is-active,
 .gallery-thumb:hover {
     opacity: 1;
-    border-color: var(--ink);
+    border-color: var(--sky);
 }
 
 .gallery-thumb img {
@@ -512,161 +613,19 @@ dialog p {
     object-fit: cover;
     display: block;
 }
-/* Deux blocs côte à côte (texte + photo/visuel), sans casser le reste */
-.ligne-split {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 1.5rem;
-    align-items: center;
-    margin-bottom: 1.5rem;
-}
 
-.ligne-split-photo {
-    width: 100%;
-    max-height: 320px;
-    object-fit: cover;
-    border: 1px solid var(--line);
-    display: block;
-}
-
-/* Musique : texte séparé en 2 blocs au-dessus de la discographie */
-.musique-intro-deux {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-    align-items: center;
-    margin-bottom: 1.5rem;
-}
-
+/* ==========================================================================
+   13. RESPONSIVE (TABLETTE & MOBILE)
+   ========================================================================== */
 @media (max-width: 768px) {
     .ligne-split,
-    .musique-intro-deux {
+    .musique-intro-deux,
+    #musique .ligne-split {
         grid-template-columns: 1fr;
     }
-}
-/* 1. Photos côte à côte (Bio, Cirque, Musique) : même format */
-.ligne-split-photo {
-    width: 100%;
-    aspect-ratio: 4 / 3;       /* même format pour toutes */
-    height: auto;
-    max-height: none;          /* annule l'ancien max-height qui créait des écarts */
-    object-fit: cover;
-    object-position: center 20%; /* garde le haut / le visage */
-    border: 1px solid var(--line);
-    display: block;
-}
 
-/* 2. Galerie Cirque : cadres identiques */
-.photo-frame img {
-    width: 100%;
-    aspect-ratio: 3 / 4;       /* format portrait uniforme */
-    height: auto;
-    object-fit: cover;
-    object-position: center top;
-    display: block;
-}
-
-/* 3. Discographie : pochettes carrées identiques */
-.release img {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    height: auto;
-    object-fit: cover;
-    display: block;
-}
-/* ACCENTS BLEU CLAIR + TEXTES BLANCS (CIRQUE, MUSIQUE, SPECTACLES, CONTACT) */
-:root {
-    --sky: #7dd3fc;
-    --sky-hover: #bae6fd;
-    --sky-border: rgba(125, 211, 252, 0.55);
-}
-
-/* 1. Descriptions vidéos de travail en blanc */
-.video-copy p {
-    color: var(--ink);
-}
-
-/* 2. Discographie : titre normal, texte descriptif en italique */
-.release h3 {
-    color: var(--ink);
-    font-style: normal;
-}
-
-.release p {
-    color: var(--ink);
-    font-style: italic;
-    opacity: 0.9;
-}
-
-/* 3. Spectacles & créations : retrait du gris */
-.show-meta {
-    color: var(--sky);
-}
-
-.show-card h3,
-.show-card p,
-.show-row h3,
-.show-row p {
-    color: var(--ink);
-}
-
-/* 4. Tous les boutons en beau bleu clair */
-.btn-light,
-.btn-ghost,
-.btn-doc {
-    background: var(--sky);
-    color: #09090b;
-    border-color: var(--sky);
-    font-weight: 500;
-}
-
-.btn-light:hover,
-.btn-ghost:hover,
-.btn-doc:hover {
-    background: var(--sky-hover);
-    border-color: var(--sky-hover);
-    color: #09090b;
-}
-
-/* 5. Liens & infos contact cliquables en bleu clair */
-.text-link,
-.contact-item {
-    color: var(--sky);
-    border-bottom-color: var(--sky-border);
-}
-
-.text-link:hover,
-.contact-item:hover {
-    color: var(--sky-hover);
-    border-bottom-color: var(--sky-hover);
-}
-
-/* Pastilles réseaux : bleu soutenu + texte blanc (contraste propre) */
-.candy-pill {
-    background: #0369a1;
-    border: 1px solid #0ea5e9;
-    color: #ffffff;
-    font-weight: 500;
-}
-
-.candy-pill:hover {
-    background: #0284c7;
-    border-color: #7dd3fc;
-    color: #ffffff;
-}
-/* Musique : miroir exact (photo à gauche, texte large à droite) */
-#musique .ligne-split {
-    display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
-    gap: 1.5rem;
-    align-items: center;
-}
-/* Mobile : texte au-dessus, photo en dessous */
-@media (max-width: 768px) {
     #bio .ligne-split,
     #musique .ligne-split {
-        display: grid;
-        grid-template-columns: 1fr;
         grid-template-areas:
             "texte"
             "photo";
@@ -687,51 +646,16 @@ dialog p {
         max-height: 240px;
         order: 1;
     }
-}
-/* Menu de navigation en blanc */
-header a,
-nav a,
-.nav-links a,
-.site-nav a {
-    color: #ffffff;
-}
-
-header a:hover,
-header a:focus,
-header a.active,
-header a[aria-current="page"],
-nav a:hover,
-nav a:focus,
-nav a.active,
-nav a[aria-current="page"] {
-    color: #ffffff;
-    opacity: 1;
-}
-
-/* Musique : colonnes équilibrées + recadrage propre */
-#musique .ligne-split {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    align-items: center;
-}
-
-#musique .ligne-split img,
-#musique .ligne-split-photo {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    max-height: 300px;
-    object-fit: cover;
-    object-position: center;
-}
-
-@media (max-width: 768px) {
-    #musique .ligne-split {
-        grid-template-columns: 1fr;
-    }
 
     #musique .ligne-split img,
     #musique .ligne-split-photo {
         aspect-ratio: 16 / 10;
         max-height: 230px;
+    }
+}
+
+@media (max-width: 600px) {
+    nav {
+        gap: 1rem;
     }
 }
