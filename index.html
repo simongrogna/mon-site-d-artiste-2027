@@ -4,12 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simon Grogna — Cirque et musique</title>
+    <meta name="description" content="Simon Grogna, artiste de cirque (jongleur) et compositeur de musique électronique et expérimentale pour la scène.">
+    <!-- Partage réseaux sociaux (Open Graph) -->
+    <meta property="og:title" content="Simon Grogna — Cirque et musique">
+    <meta property="og:description" content="Artiste de cirque (jongleur) et compositeur de musique électronique et expérimentale pour la scène.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://simongrogna.github.io/mon-site-d-artiste/images/essailisei_1.jpg">
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" href="images/essailisei_1.jpg"> 
+    <link rel="icon" type="image/jpeg" href="images/essailisei_1.jpg">
 </head>
 <body>
     <header>
-        <a href="#accueil" class="logo"></a>
+        <a href="#accueil" class="logo" aria-label="Accueil — Simon Grogna"></a>
         <nav>
             <a href="#accueil">Accueil</a>
             <a href="#actualites">Actualités</a>
@@ -83,7 +89,7 @@
             </p>
             <br>
             <!-- Petite galerie défilante -->
-            <div class="cirque-strip" aria-label="Galerie photos cirque">
+            <div class="cirque-strip" role="region" aria-label="Galerie photos cirque">
                 <figure class="photo-frame">
                     <img src="images/essaiD21.jpg" alt="Jonglerie 1">
                 </figure>
@@ -236,24 +242,36 @@
                 <h2>Spectacles &amp; créations</h2>
             </div>
             <div class="shows-grid">
-                <article class="show-card">
-                    <div>
-                        <span class="show-meta">Collectif 6 artistes</span>
-                        <h3>Protocole de courage ou comment apprendre à aboyer</h3>
-                        <p>Compositeur de la bande sonore du spectacle. Musicien live avec Liséi Nauleau au chant dans le rôle de la « montagne ».</p>
-                    </div>
-                    <div class="show-actions">
-                        <a class="btn-doc" href="lien youtube vidéo teaser" target="_blank" rel="noopener">Teaser</a>
-                        <a class="btn-doc" href="docs/protocole-fiche-technique.pdf" target="_blank" rel="noopener">Fiche technique</a>
-                        <a class="btn-doc" href="docs/protocole-notes-intention.pdf" target="_blank" rel="noopener">Notes d'intention et images</a>
-                    </div>
-                </article>
-                <article class="show-card">
-                    <div>
-                        <span class="show-meta">Collectif 11 artistes</span>
-                        <h3>Collectif Depuis Lundi</h3>
-                        <p>Collectif de la promotion 2025-2028 Esactolido. Création et tournée en 2027</p>
-                    </div>
+            <article class="show-card">
+            <div class="show-media">
+            <img src="images/spectacles/ptcl/ptclvisu.jpg" alt="Protocole de courage ou comment apprendre à aboyer" loading="lazy">
+            </div>
+            <div class="show-body">
+            <span class="show-meta"><em>Collectif 6 artistes</em></span>
+            <h3>Protocole de courage ou comment apprendre à aboyer</h3>
+            <p>Compositeur de la bande sonore du spectacle. Musicien live avec Liséi Nauleau au chant dans le rôle de la « montagne ».</p>
+        </div>
+        <div class="show-actions">
+            <a class="btn-doc" href="lien youtube vidéo teaser" target="_blank" rel="noopener">Teaser</a>
+            <a class="btn-doc" href="docs/protocole-fiche-technique.pdf" target="_blank" rel="noopener">Fiche technique</a>
+            <a class="btn-doc" href="docs/protocole-notes-intention.pdf" target="_blank" rel="noopener">Notes d'intention et images</a>
+        </div>
+            </article>
+
+            <article class="show-card">
+        <div class="show-media">
+            <img src="images/spectacles/depuislundi/depuislundivisu.jpg" alt="Collectif Depuis Lundi" loading="lazy">
+        </div>
+        <div class="show-body">
+            <span class="show-meta"><em>Collectif 11 artistes</em></span>
+            <h3>Collectif Depuis Lundi</h3>
+            <p>Collectif de la promotion 2025-2028 Esactolido. Création et tournée en 2027</p>
+            <p class="show-contact">Contact :
+                <a class="contact-item" href="mailto:esactotour2027@gmail.com">
+                    <span>esactotour2027@gmail.com</span>
+                </a>
+            </p>
+            </div>
                     <div class="show-actions">
                         <a class="btn-doc" href="lien youtube vidéo teaser" target="_blank" rel="noopener">Teaser</a>
                         <a class="btn-doc" href="docs/collectiflundi/fiche technique collectif lundi.pdf" target="_blank" rel="noopener">Fiche technique</a>
@@ -297,25 +315,16 @@
                     </a>
                 </li>
             </ul>
-            <div class="social-pills" aria-label="Réseaux et plateformes">
+            <nav class="social-pills" aria-label="Réseaux et plateformes">
                 <a class="candy-pill" href="https://www.instagram.com/simon__grogna/" target="_blank" rel="noopener">Instagram</a>
                 <a class="candy-pill" href="https://www.facebook.com/profile.php?id=100074760664441" target="_blank" rel="noopener">Facebook</a>
                 <a class="candy-pill" href="https://simongrogna.bandcamp.com/" target="_blank" rel="noopener">Bandcamp</a>
-            </div>
+            </nav>
         </section>
     </main>
     <footer>
         Simon Grogna — 2026
     </footer>
-    <!-- Petite galerie modale pour les images d'un spectacle -->
-    <dialog id="gallery-dialog">
-        <div class="gallery-head">
-            <h3 id="gallery-title"></h3>
-            <button class="btn-doc" id="gallery-close" type="button">Fermer</button>
-        </div>
-        <img id="gallery-main" class="gallery-main" src="" alt="">
-        <div id="gallery-thumbs" class="gallery-thumbs"></div>
-    </dialog>
     <script>
         if ('scrollRestoration' in history) {
             history.scrollRestoration = 'manual';

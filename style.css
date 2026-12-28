@@ -386,46 +386,43 @@ h2 {
 .show-card {
     background: var(--surface);
     border: 1px solid var(--line);
-    padding: 1.4rem;
+    padding: 0;
     min-width: 0;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
 }
 
-.show-card > div:first-child {
-    flex: 1 1 auto; /* pousse .show-actions tout en bas */
+.show-media {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    overflow: hidden;
+    background: #111;
 }
 
-.show-meta {
+.show-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     display: block;
-    font-size: 0.74rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--sky);
 }
 
-.show-card h3 {
-    font-size: 1.15rem;
-    font-weight: 600;
-    color: var(--ink);
-    margin: 0.35rem 0 0.5rem;
+.show-body {
+    padding: 1.4rem 1.4rem 0;
+    text-align: left;
+    flex: 1 1 auto;
 }
 
-.show-card p {
-    color: var(--ink);
-    font-size: 0.92rem;
-    margin: 0;
+.show-body .show-contact {
+    margin-top: 0.6rem;
 }
 
 .show-actions {
     display: flex;
     flex-wrap: wrap;
+    justify-content: flex-start; /* ou center si tu préfères les boutons centrés */
     gap: 0.5rem;
-    margin-top: 1.25rem;
-}
-
-.show-actions .btn-doc {
-    white-space: nowrap;
+    padding: 1.25rem 1.4rem 1.4rem;
 }
 
 @media (max-width: 768px) {
