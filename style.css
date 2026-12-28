@@ -659,3 +659,10 @@ dialog p {
         gap: 1rem;
     }
 }
+.disco-bloc {
+    margin-top: 2rem;
+}
+
+.disco-bloc > h3 {
+    margin-bottom: 0.9rem;
+}
